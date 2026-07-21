@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar-wrapper">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="bi bi-activity"></i>
+                    <span>FitTrack</span>
+                </div>
+            </div>
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="index.html">
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="workouts.html">
+                        <i class="bi bi-dumbbell"></i>
+                        <span>Workouts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="goals.html">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Goals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="nutrition.html">
+                        <i class="bi bi-nutrition"></i>
+                        <span>Nutrition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="bmi.html">
+                        <i class="bi bi-calculator"></i>
+                        <span>BMI Calculator</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="calendar.html">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bi bi-person"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button class="btn btn-toggle" id="sidebar-toggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="water-tracker-mini">
+                            <i class="bi bi-droplet-fill text-primary"></i>
+                            <span id="miniWaterCount">0</span>/8 glasses
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm ms-3" id="addWaterBtn">
+                            <i class="bi bi-plus"></i> Water
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-4">
+                <!-- Welcome Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="welcome-title">Welcome back, <span id="userName">User</span>! 👋</h2>
+                        <p class="text-muted">Here's your fitness summary for today</p>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card calories-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="caloriesBurned">0</h3>
+                                <p>Calories Burned</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card workouts-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="workoutsCompleted">0</h3>
+                                <p>Workouts Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card goals-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="activeGoals">0</h3>
+                                <p>Active Goals</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card time-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="workoutTime">0<span class="text-muted fs-6">min</span></h3>
+                                <p>Workout Time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card weight-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-speedometer2"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="currentWeight">0<span class="text-muted fs-6">kg</span></h3>
+                                <p>Current Weight</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="stat-card water-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-droplet"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="waterIntake">0<span class="text-muted fs-6">/8</span></h3>
+                                <p>Water Intake</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h5>Weekly Calories Burned</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="caloriesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h5>Workout Progress</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="workoutProgressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h5>Weight Progress</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="weightChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h5>Monthly Activity</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="achievements-card">
+                            <div class="card-header">
+                                <h5>Achievements</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="achievements-grid" id="achievementsGrid">
+                                    <div class="achievement-badge locked" data-achievement="first-workout">
+                                        <i class="bi bi-trophy"></i>
+                                        <span>First Workout</span>
+                                    </div>
+                                    <div class="achievement-badge locked" data-achievement="7-day-streak">
+                                        <i class="bi bi-fire"></i>
+                                        <span>7-Day Streak</span>
+                                    </div>
+                                    <div class="achievement-badge locked" data-achievement="100-workouts">
+                                        <i class="bi bi-star"></i>
+                                        <span>100 Workouts</span>
+                                    </div>
+                                    <div class="achievement-badge locked" data-achievement="marathon">
+                                        <i class="bi bi-person-running"></i>
+                                        <span>Marathon Goal</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="quick-actions-card">
+                            <div class="card-header">
+                                <h5>Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-actions">
+                                    <a href="workouts.html" class="quick-action-btn">
+                                        <i class="bi bi-plus-circle"></i>
+                                        <span>Add Workout</span>
+                                    </a>
+                                    <a href="goals.html" class="quick-action-btn">
+                                        <i class="bi bi-flag"></i>
+                                        <span>Set Goal</span>
+                                    </a>
+                                    <a href="nutrition.html" class="quick-action-btn">
+                                        <i class="bi bi-journal-plus"></i>
+                                        <span>Log Meal</span>
+                                    </a>
+                                    <a href="bmi.html" class="quick-action-btn">
+                                        <i class="bi bi-calculator"></i>
+                                        <span>Calculate BMI</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <strong class="me-auto">FitTrack</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Action completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

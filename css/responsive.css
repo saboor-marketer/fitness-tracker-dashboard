@@ -1,0 +1,342 @@
+/* Responsive Styles */
+
+/* Extra Large Devices (1200px and up) */
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 220px;
+    }
+    
+    #page-content-wrapper.expanded {
+        margin-left: 70px;
+    }
+}
+
+/* Large Devices (992px and up) */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 200px;
+    }
+    
+    #page-content-wrapper.expanded {
+        margin-left: 70px;
+    }
+    
+    .stat-card {
+        padding: 15px;
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Medium Devices (768px and up) */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .sidebar .sidebar-header span,
+    .sidebar .list-unstyled.components li a span,
+    .sidebar .sidebar-footer span {
+        display: none;
+    }
+    
+    .sidebar .sidebar-header {
+        justify-content: center;
+    }
+    
+    .sidebar .list-unstyled.components li a {
+        justify-content: center;
+        padding: 15px;
+    }
+    
+    .sidebar .sidebar-footer {
+        display: flex;
+        justify-content: center;
+    }
+    
+    .sidebar .btn-theme-toggle {
+        padding: 10px;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 70px;
+    }
+    
+    #page-content-wrapper.expanded {
+        margin-left: 0;
+    }
+    
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card {
+        padding: 15px;
+    }
+    
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .stat-content p {
+        font-size: 0.8rem;
+    }
+    
+    .chart-card canvas {
+        max-height: 250px;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .water-tracker-mini {
+        display: none;
+    }
+}
+
+/* Small Devices (576px and up) */
+@media (max-width: 576px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .sidebar .sidebar-header span,
+    .sidebar .list-unstyled.components li a span,
+    .sidebar .sidebar-footer span {
+        display: block;
+    }
+    
+    .sidebar .sidebar-header {
+        justify-content: flex-start;
+    }
+    
+    .sidebar .list-unstyled.components li a {
+        justify-content: flex-start;
+        padding: 12px 20px;
+    }
+    
+    .sidebar .sidebar-footer {
+        display: block;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 0;
+    }
+    
+    #page-content-wrapper.expanded {
+        margin-left: 0;
+    }
+    
+    .navbar {
+        padding: 10px 15px;
+    }
+    
+    .welcome-title {
+        font-size: 1.3rem;
+    }
+    
+    .stat-card {
+        padding: 12px;
+        gap: 10px;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .stat-content p {
+        font-size: 0.75rem;
+    }
+    
+    .chart-card {
+        padding: 15px;
+    }
+    
+    .chart-card .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    .chart-card canvas {
+        max-height: 200px;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-action-btn {
+        padding: 15px;
+    }
+    
+    .achievement-badge {
+        padding: 15px;
+    }
+    
+    /* Overlay for mobile sidebar */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+    
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+
+/* Extra Small Devices (480px and down) */
+@media (max-width: 480px) {
+    .welcome-title {
+        font-size: 1.1rem;
+    }
+    
+    .stat-card {
+        padding: 10px;
+        gap: 8px;
+    }
+    
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1rem;
+    }
+    
+    .stat-content p {
+        font-size: 0.7rem;
+    }
+    
+    .chart-card canvas {
+        max-height: 180px;
+    }
+    
+    .btn-toggle {
+        font-size: 1.3rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .btn-toggle,
+    .water-tracker-mini,
+    #addWaterBtn,
+    .quick-actions-card,
+    .toast-container {
+        display: none !important;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 0 !important;
+    }
+    
+    .stat-card,
+    .chart-card,
+    .achievements-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    body {
+        background: white;
+    }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .sidebar .sidebar-header span,
+    .sidebar .list-unstyled.components li a span,
+    .sidebar .sidebar-footer span {
+        display: none;
+    }
+    
+    .sidebar .sidebar-header {
+        justify-content: center;
+    }
+    
+    .sidebar .list-unstyled.components li a {
+        justify-content: center;
+        padding: 10px;
+    }
+    
+    #page-content-wrapper {
+        margin-left: 70px;
+    }
+    
+    .welcome-title {
+        font-size: 1.2rem;
+    }
+    
+    .stat-card {
+        padding: 10px;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .chart-card canvas {
+        max-height: 180px;
+    }
+}

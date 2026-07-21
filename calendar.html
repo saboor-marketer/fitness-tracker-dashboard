@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Fitness Tracker Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar-wrapper">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="bi bi-activity"></i>
+                    <span>FitTrack</span>
+                </div>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="index.html">
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="workouts.html">
+                        <i class="bi bi-dumbbell"></i>
+                        <span>Workouts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="goals.html">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Goals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="nutrition.html">
+                        <i class="bi bi-nutrition"></i>
+                        <span>Nutrition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="bmi.html">
+                        <i class="bi bi-calculator"></i>
+                        <span>BMI Calculator</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="calendar.html">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bi bi-person"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button class="btn btn-toggle" id="sidebar-toggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-4">
+                <!-- Header -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="welcome-title">Workout Calendar 📅</h2>
+                        <p class="text-muted">View your workout schedule and track your progress</p>
+                    </div>
+                </div>
+
+                <!-- Calendar Navigation -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="calendar-nav-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <button class="btn btn-outline-primary" id="prevMonth">
+                                    <i class="bi bi-chevron-left"></i> Previous
+                                </button>
+                                <h4 id="currentMonth">January 2024</h4>
+                                <button class="btn btn-outline-primary" id="nextMonth">
+                                    Next <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="calendar-card">
+                            <div class="calendar-header">
+                                <div class="calendar-day-header">Sun</div>
+                                <div class="calendar-day-header">Mon</div>
+                                <div class="calendar-day-header">Tue</div>
+                                <div class="calendar-day-header">Wed</div>
+                                <div class="calendar-day-header">Thu</div>
+                                <div class="calendar-day-header">Fri</div>
+                                <div class="calendar-day-header">Sat</div>
+                            </div>
+                            <div class="calendar-body" id="calendarBody">
+                                <!-- Calendar days will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="calendar-legend">
+                            <h5>Legend</h5>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="legend-color completed"></div>
+                                    <span>Completed Workout</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color planned"></div>
+                                    <span>Planned Workout</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color rest"></div>
+                                    <span>Rest Day</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color today"></div>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Day Details -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="day-details-card">
+                            <div class="card-header">
+                                <h5>Workouts for <span id="selectedDate">Select a date</span></h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="dayWorkouts">
+                                    <p class="text-muted">Click on a day to view workouts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <strong class="me-auto">FitTrack</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Action completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workouts - Fitness Tracker Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar-wrapper">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="bi bi-activity"></i>
+                    <span>FitTrack</span>
+                </div>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="index.html">
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="workouts.html">
+                        <i class="bi bi-dumbbell"></i>
+                        <span>Workouts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="goals.html">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Goals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="nutrition.html">
+                        <i class="bi bi-nutrition"></i>
+                        <span>Nutrition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="bmi.html">
+                        <i class="bi bi-calculator"></i>
+                        <span>BMI Calculator</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="calendar.html">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bi bi-person"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button class="btn btn-toggle" id="sidebar-toggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="ms-auto">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addWorkoutModal">
+                            <i class="bi bi-plus-circle"></i> Add Workout
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-4">
+                <!-- Header -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="welcome-title">Workout Planner 🏋️</h2>
+                        <p class="text-muted">Plan and track your workouts</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="filters-card">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" id="searchWorkout" placeholder="Search workouts...">
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="filterCategory">
+                                        <option value="">All Categories</option>
+                                        <option value="Strength">Strength</option>
+                                        <option value="Cardio">Cardio</option>
+                                        <option value="Yoga">Yoga</option>
+                                        <option value="HIIT">HIIT</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="filterDifficulty">
+                                        <option value="">All Difficulties</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="filterStatus">
+                                        <option value="">All Status</option>
+                                        <option value="Planned">Planned</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="sortBy">
+                                        <option value="date">Sort by Date</option>
+                                        <option value="duration">Sort by Duration</option>
+                                        <option value="calories">Sort by Calories</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-1">
+                                    <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Stats -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card workouts-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-list-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalWorkouts">0</h3>
+                                <p>Total Workouts</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card calories-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalCalories">0</h3>
+                                <p>Total Calories</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card time-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalTime">0<span class="text-muted fs-6">min</span></h3>
+                                <p>Total Time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card goals-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="completedWorkouts">0</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workouts List -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="workouts-container">
+                            <div id="workoutsList" class="row g-4">
+                                <!-- Workouts will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Workout Modal -->
+    <div class="modal fade" id="addWorkoutModal" tabindex="-1" aria-labelledby="addWorkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addWorkoutModalLabel">Add New Workout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addWorkoutForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="workoutName" class="form-label">Workout Name</label>
+                                <input type="text" class="form-control" id="workoutName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="workoutCategory" class="form-label">Category</label>
+                                <select class="form-select" id="workoutCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Strength">Strength</option>
+                                    <option value="Cardio">Cardio</option>
+                                    <option value="Yoga">Yoga</option>
+                                    <option value="HIIT">HIIT</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="workoutDifficulty" class="form-label">Difficulty</label>
+                                <select class="form-select" id="workoutDifficulty" required>
+                                    <option value="">Select Difficulty</option>
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="workoutDuration" class="form-label">Duration (minutes)</label>
+                                <input type="number" class="form-control" id="workoutDuration" min="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="workoutCalories" class="form-label">Calories Burned</label>
+                                <input type="number" class="form-control" id="workoutCalories" min="0" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="workoutEquipment" class="form-label">Equipment Needed</label>
+                                <input type="text" class="form-control" id="workoutEquipment" placeholder="e.g., Dumbbells, Mat">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveWorkoutBtn">Save Workout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Workout Modal -->
+    <div class="modal fade" id="editWorkoutModal" tabindex="-1" aria-labelledby="editWorkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editWorkoutModalLabel">Edit Workout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editWorkoutForm">
+                        <input type="hidden" id="editWorkoutId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="editWorkoutName" class="form-label">Workout Name</label>
+                                <input type="text" class="form-control" id="editWorkoutName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutCategory" class="form-label">Category</label>
+                                <select class="form-select" id="editWorkoutCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Strength">Strength</option>
+                                    <option value="Cardio">Cardio</option>
+                                    <option value="Yoga">Yoga</option>
+                                    <option value="HIIT">HIIT</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutDifficulty" class="form-label">Difficulty</label>
+                                <select class="form-select" id="editWorkoutDifficulty" required>
+                                    <option value="">Select Difficulty</option>
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutDuration" class="form-label">Duration (minutes)</label>
+                                <input type="number" class="form-control" id="editWorkoutDuration" min="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutCalories" class="form-label">Calories Burned</label>
+                                <input type="number" class="form-control" id="editWorkoutCalories" min="0" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutEquipment" class="form-label">Equipment Needed</label>
+                                <input type="text" class="form-control" id="editWorkoutEquipment">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editWorkoutStatus" class="form-label">Status</label>
+                                <select class="form-select" id="editWorkoutStatus" required>
+                                    <option value="Planned">Planned</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="updateWorkoutBtn">Update Workout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <strong class="me-auto">FitTrack</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Action completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/workouts.js"></script>
+</body>
+</html>

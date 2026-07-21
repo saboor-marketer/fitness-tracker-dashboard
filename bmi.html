@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Fitness Tracker Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar-wrapper">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="bi bi-activity"></i>
+                    <span>FitTrack</span>
+                </div>
+            </div>
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="index.html">
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="workouts.html">
+                        <i class="bi bi-dumbbell"></i>
+                        <span>Workouts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="goals.html">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Goals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="nutrition.html">
+                        <i class="bi bi-nutrition"></i>
+                        <span>Nutrition</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="bmi.html">
+                        <i class="bi bi-calculator"></i>
+                        <span>BMI Calculator</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="calendar.html">
+                        <i class="bi bi-calendar3"></i>
+                        <span>Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html">
+                        <i class="bi bi-person"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button class="btn btn-toggle" id="sidebar-toggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-4">
+                <!-- Header -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="welcome-title">BMI Calculator ⚖️</h2>
+                        <p class="text-muted">Calculate your Body Mass Index and track your progress</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- BMI Calculator -->
+                    <div class="col-lg-6">
+                        <div class="bmi-calculator-card">
+                            <div class="card-header">
+                                <h5>Calculate BMI</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="bmiForm">
+                                    <div class="mb-3">
+                                        <label for="height" class="form-label">Height (cm)</label>
+                                        <input type="number" class="form-control" id="height" min="50" max="300" required placeholder="e.g., 170">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="weight" class="form-label">Weight (kg)</label>
+                                        <input type="number" class="form-control" id="weight" min="20" max="300" required placeholder="e.g., 70">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-calculator"></i> Calculate BMI
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Result -->
+                    <div class="col-lg-6">
+                        <div class="bmi-result-card">
+                            <div class="card-header">
+                                <h5>Your BMI Result</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="bmiResult" class="bmi-result-placeholder">
+                                    <i class="bi bi-calculator display-4 text-muted"></i>
+                                    <p class="text-muted mt-3">Enter your height and weight to calculate BMI</p>
+                                </div>
+                                <div id="bmiCalculated" class="bmi-calculated" style="display: none;">
+                                    <div class="bmi-value">
+                                        <span id="bmiValue">0</span>
+                                    </div>
+                                    <div class="bmi-category" id="bmiCategory">
+                                        <span id="categoryText">Normal</span>
+                                    </div>
+                                    <div class="bmi-range">
+                                        <p>Healthy Weight Range:</p>
+                                        <p id="healthyRange" class="fw-bold">0 - 0 kg</p>
+                                    </div>
+                                    <div class="bmi-scale">
+                                        <div class="scale-bar">
+                                            <div class="scale-segment underweight" data-range="0-18.5">
+                                                <span>Underweight</span>
+                                            </div>
+                                            <div class="scale-segment normal" data-range="18.5-24.9">
+                                                <span>Normal</span>
+                                            </div>
+                                            <div class="scale-segment overweight" data-range="25-29.9">
+                                                <span>Overweight</span>
+                                            </div>
+                                            <div class="scale-segment obese" data-range="30+">
+                                                <span>Obese</span>
+                                            </div>
+                                        </div>
+                                        <div class="scale-indicator" id="bmiIndicator"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMI History -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="bmi-history-card">
+                            <div class="card-header">
+                                <h5>BMI History</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="bmiHistoryList">
+                                    <!-- History will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <strong class="me-auto">FitTrack</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Action completed successfully!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/bmi.js"></script>
+</body>
+</html>
