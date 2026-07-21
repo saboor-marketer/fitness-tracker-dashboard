@@ -102,11 +102,6 @@ fitness-tracker-dashboard/
 │   ├── calendar.js         # Calendar functionality
 │   └── profile.js          # Profile management logic
 │
-├── assets/
-│   ├── images/             # Image assets
-│   ├── icons/              # Icon assets
-│   └── avatars/            # Avatar images
-│
 └── README.md               # Project documentation
 ```
 
